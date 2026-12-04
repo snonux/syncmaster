@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/fssync"
-	"github.com/snonux/syncmaster/internal/stats"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/fssync"
+	"git.buetow.org/syncmaster/internal/stats"
 )
 
 // Exit-code sentinels, mapped to os.Exit codes by main.

@@ -13,13 +13,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/clock"
-	"github.com/snonux/syncmaster/internal/config"
-	"github.com/snonux/syncmaster/internal/copier"
-	"github.com/snonux/syncmaster/internal/fs"
-	"github.com/snonux/syncmaster/internal/media"
-	"github.com/snonux/syncmaster/internal/shell"
-	"github.com/snonux/syncmaster/internal/stats"
+	"git.buetow.org/syncmaster/internal/clock"
+	"git.buetow.org/syncmaster/internal/config"
+	"git.buetow.org/syncmaster/internal/copier"
+	"git.buetow.org/syncmaster/internal/fs"
+	"git.buetow.org/syncmaster/internal/media"
+	"git.buetow.org/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/stats"
 )
 
 // Device is a discovered, connected source a driver can sync from.

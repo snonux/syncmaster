@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/copier"
-	"github.com/snonux/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/copier"
+	"git.buetow.org/syncmaster/internal/shell"
 )
 
 // newFakeADB registers a single "adb" handler on a fresh shell.Fake that

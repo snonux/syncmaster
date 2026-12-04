@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/shell"
 )
 
 func TestParseList(t *testing.T) {

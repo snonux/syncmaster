@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/snonux/syncmaster/internal/copier"
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/gpx"
-	"github.com/snonux/syncmaster/internal/media"
+	"git.buetow.org/syncmaster/internal/copier"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/gpx"
+	"git.buetow.org/syncmaster/internal/media"
 )
 
 // Driver syncs from a Fujifilm camera mounted via GVFS (gphoto2). Media,

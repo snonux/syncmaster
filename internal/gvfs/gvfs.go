@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/copier"
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/copier"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/shell"
 )
 
 // Gio is a GVFS/gio client. ReadDir lists the GVFS root directory; it defaults

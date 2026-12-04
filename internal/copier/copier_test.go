@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/fs"
-	"github.com/snonux/syncmaster/internal/stats"
+	"git.buetow.org/syncmaster/internal/fs"
+	"git.buetow.org/syncmaster/internal/stats"
 )
 
 // memSource is a fake copier.Source backed by an in-memory tree.

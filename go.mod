@@ -1,4 +1,4 @@
-module github.com/snonux/syncmaster
+module git.buetow.org/syncmaster
 
 go 1.26.0
 

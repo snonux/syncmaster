@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/config"
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/fs"
-	"github.com/snonux/syncmaster/internal/shell"
-	"github.com/snonux/syncmaster/internal/stats"
+	"git.buetow.org/syncmaster/internal/config"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/fs"
+	"git.buetow.org/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/stats"
 )
 
 // fakeDriver is a minimal driver for orchestrator tests.

@@ -6,7 +6,7 @@ package main
 import (
 	"os"
 
-	"github.com/snonux/syncmaster/internal/syncmaster"
+	"git.buetow.org/syncmaster/internal/syncmaster"
 )
 
 func main() {

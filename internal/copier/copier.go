@@ -12,9 +12,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/clock"
-	"github.com/snonux/syncmaster/internal/fs"
-	"github.com/snonux/syncmaster/internal/stats"
+	"git.buetow.org/syncmaster/internal/clock"
+	"git.buetow.org/syncmaster/internal/fs"
+	"git.buetow.org/syncmaster/internal/stats"
 )
 
 // Entry is a file or directory in a source tree. Name is the base name;

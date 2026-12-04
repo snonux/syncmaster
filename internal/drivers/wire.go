@@ -5,11 +5,11 @@
 package drivers
 
 import (
-	"github.com/snonux/syncmaster/internal/android"
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/fujifilm"
-	"github.com/snonux/syncmaster/internal/ricoh"
-	"github.com/snonux/syncmaster/internal/supernote"
+	"git.buetow.org/syncmaster/internal/android"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/fujifilm"
+	"git.buetow.org/syncmaster/internal/ricoh"
+	"git.buetow.org/syncmaster/internal/supernote"
 )
 
 // RegisterAll registers every built-in driver on r. Call once at startup with

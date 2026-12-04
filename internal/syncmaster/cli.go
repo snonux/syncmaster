@@ -14,16 +14,16 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/snonux/syncmaster/internal"
-	"github.com/snonux/syncmaster/internal/clock"
-	"github.com/snonux/syncmaster/internal/config"
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/drivers"
-	"github.com/snonux/syncmaster/internal/fs"
-	"github.com/snonux/syncmaster/internal/gvfs"
-	"github.com/snonux/syncmaster/internal/media"
-	"github.com/snonux/syncmaster/internal/shell"
-	"github.com/snonux/syncmaster/internal/stats"
+	"git.buetow.org/syncmaster/internal"
+	"git.buetow.org/syncmaster/internal/clock"
+	"git.buetow.org/syncmaster/internal/config"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/drivers"
+	"git.buetow.org/syncmaster/internal/fs"
+	"git.buetow.org/syncmaster/internal/gvfs"
+	"git.buetow.org/syncmaster/internal/media"
+	"git.buetow.org/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/stats"
 )
 
 // Main is the program entry point: it parses flags, builds the config and

@@ -11,9 +11,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/fs"
-	"github.com/snonux/syncmaster/internal/stats"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/fs"
+	"git.buetow.org/syncmaster/internal/stats"
 )
 
 // ErrNoGPX is returned when no GPX tracks are found and AllowMissing is false.

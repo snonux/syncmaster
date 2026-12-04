@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/note"
-	"github.com/snonux/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/note"
+	"git.buetow.org/syncmaster/internal/shell"
 )
 
 // Driver syncs from a Supernote Nomad mounted via GVFS (MTP).

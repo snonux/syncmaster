@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"path"
 
-	"github.com/snonux/syncmaster/internal/adb"
-	"github.com/snonux/syncmaster/internal/copier"
-	"github.com/snonux/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/adb"
+	"git.buetow.org/syncmaster/internal/copier"
+	"git.buetow.org/syncmaster/internal/driver"
 )
 
 // Driver syncs a folder from an Android phone over adb. AndroidSource (the

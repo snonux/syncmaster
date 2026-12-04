@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/syncmaster/internal/copier"
-	"github.com/snonux/syncmaster/internal/driver"
-	"github.com/snonux/syncmaster/internal/shell"
+	"git.buetow.org/syncmaster/internal/copier"
+	"git.buetow.org/syncmaster/internal/driver"
+	"git.buetow.org/syncmaster/internal/shell"
 )
 
 // Client is an adb client. Runner execs the adb binary; Serial selects a
