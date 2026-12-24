@@ -9,6 +9,7 @@ import (
 
 	"git.buetow.org/syncmaster/internal/driver"
 	"git.buetow.org/syncmaster/internal/fs"
+	"git.buetow.org/syncmaster/internal/shell"
 	"git.buetow.org/syncmaster/internal/stats"
 )
 
@@ -132,6 +133,43 @@ func TestApplyGeotagSuccess(t *testing.T) {
 	}
 	if st.Get(stats.Failed) != 0 {
 		t.Fatalf("Failed = %d", st.Get(stats.Failed))
+	}
+}
+
+// scanExit runs a real process that ends like exiftool's missing-scan and
+// returns the production runner's error, so tests see actual exit statuses.
+func scanExit(t *testing.T, status, stderr string) error {
+	t.Helper()
+	_, err := shell.Exec{}.Run(context.Background(), "sh", "-c", `printf %s "$2" >&2; exit "$1"`, "exiftool", status, stderr)
+	if !shell.IsExitError(err) {
+		t.Fatalf("scan exit %s: err = %v, want an exit error", status, err)
+	}
+	return err
+}
+
+// TestApplyMissingScanExitStatus pins which failed missing-scans mean "every
+// image is tagged" (exiftool matched no file) and which are tool failures.
+func TestApplyMissingScanExitStatus(t *testing.T) {
+	tests := []struct {
+		name, status, stderr string
+		wantErr              bool
+	}{
+		{"all tagged", "2", "    1 files failed condition\n", false},
+		{"all tagged without summary", "2", "", false},
+		{"exiftool died", "2", "Can't locate Image/ExifTool.pm in @INC\n", true},
+		{"image unreadable", "1", "    1 files failed condition\n    1 files could not be read\n", true},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			env := newEnv(stats.New())
+			withGPX(env, "a.gpx")
+			r := &recordingRunner{lookPath: map[string]bool{"exiftool": true}, missingErr: scanExit(t, tc.status, tc.stderr)}
+			g := &Geotag{Runner: r, GPXDir: "/gpx"}
+			err := g.Apply(context.Background(), &driver.TransformCtx{Env: env, Imported: []string{"/dst/a.jpg"}})
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("Apply: err = %v, wantErr %v", err, tc.wantErr)
+			}
+		})
 	}
 }
 

@@ -4,9 +4,11 @@
 package gpx
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -149,10 +151,16 @@ func (g *Geotag) findTracks(ctx context.Context, local fs.Store) ([]string, erro
 	return tracks, nil
 }
 
+// findMissing returns the images that still lack GPS coordinates. exiftool
+// lists only files matching -if, so a fully tagged import matches none and
+// makes it exit non-zero: that is the desired outcome, not a failed scan.
 func (g *Geotag) findMissing(ctx context.Context, images []string) ([]string, error) {
 	args := []string{"-if", "not (defined $GPSLatitude and defined $GPSLongitude)", "-p", "$FilePath"}
 	args = append(args, images...)
 	out, err := g.Run(ctx, "exiftool", args...)
+	if noFileMatched(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, fmt.Errorf("exiftool missing-scan: %w", err)
 	}
@@ -163,6 +171,19 @@ func (g *Geotag) findMissing(ctx context.Context, images []string) ([]string, er
 		}
 	}
 	return missing, nil
+}
+
+// noFileMatched reports whether err is exiftool's exit status 2, meaning that
+// every file failed the -if condition. The status alone is ambiguous: Perl also
+// exits with 2 (ENOENT) when exiftool itself dies, e.g. on a missing module.
+// Dying always leaves an error on stderr, so output there without exiftool's
+// "files failed condition" summary counts as a tool failure.
+func noFileMatched(err error) bool {
+	var ee *exec.ExitError
+	if !errors.As(err, &ee) || ee.ExitCode() != 2 {
+		return false
+	}
+	return len(ee.Stderr) == 0 || bytes.Contains(ee.Stderr, []byte("files failed condition"))
 }
 
 func (g *Geotag) rollback(ctx context.Context, tctx *driver.TransformCtx) {
